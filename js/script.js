@@ -134,7 +134,7 @@ console.log(`GTA VI: ${buscarEstudio(jogosIniciais,"GTA VI")}`);
 
 //EXERCICIO 5:
 console.log(" EXERCÍCIO 5 (Desestruturação + Spread Imutável):");
-function registrarSessao(jogo, horasExtras = 0) {
+function registrarSessao(jogo, horasExtras) {
   const {horas} = jogo;
   return {...jogo, horas : horas + horasExtras}
 }
@@ -198,5 +198,20 @@ simularBackupNuvem(jogosIniciais.length);
    ========================================================================== */
 
 // Escreva a resolução da Parte B abaixo:
-//Exercicio 9
+//Exercicio 8
 console.log("EXERCÍCIO 8 (Carregamento com localStorage & Renderização no DOM):");
+const jogosSalvos = JSON.parse(localStorage.getItem('gamevault_jogos')) || [...jogosIniciais];
+
+function renderizarBiblioteca(lista) {
+  const listaJogos = document.querySelector('#lista-jogos');
+  lista.forEach((jogos) => {
+    const itens = document.createElement('li')
+    itens.classList.add('jogo-item')
+    itens.textContent = `Titulo: ${jogos.titulo}, gênero: ${jogos.genero}, horas jogadas: ${jogos.horas}`;
+    listaJogos.appendChild(itens)
+    
+
+  })
+  
+}
+renderizarBiblioteca(jogosSalvos);
