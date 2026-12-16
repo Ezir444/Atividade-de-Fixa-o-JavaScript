@@ -149,7 +149,17 @@ function calcularMediaNotas(...notas) {
   return (notasSomadas / notas.length).toFixed(1)
 }
   
-console.log(calcularMediaNotas(9.5, 8.0, 7.5, 10))
+console.log(calcularMediaNotas(9.5, 8.0, 7.5, 10));
+//Exercicio 7
+
+console.log("EXERCÍCIO 7 (Assincronismo & Event Loop):");
+function simularBackupNuvem(quantidade) {
+  console.log("1. Iniciando backup na nuvem...");
+  setTimeout(() => console.log(`2. Backup de ${quantidade} jogos concluído com sucesso!`),2000);
+  console.log("3. Interface liberada enquanto o backup roda em segundo plano.")
+};
+
+simularBackupNuvem(jogosIniciais.length);
 /* ==========================================================================
    PARTE B • DOM, EVENTOS, FORMULÁRIOS & LOCALSTORAGE (INTERFACE GAMEVAULT)
    ==========================================================================
@@ -188,5 +198,5 @@ console.log(calcularMediaNotas(9.5, 8.0, 7.5, 10))
    ========================================================================== */
 
 // Escreva a resolução da Parte B abaixo:
-
-
+//Exercicio 9
+console.log("EXERCÍCIO 8 (Carregamento com localStorage & Renderização no DOM):");
