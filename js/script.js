@@ -139,8 +139,17 @@ function registrarSessao(jogo, horasExtras = 0) {
   return {...jogo, horas : horas + horasExtras}
 }
 
-const horaAtualizada = registrarSessao(jogosIniciais[0],3)
-console.log(horaAtualizada)
+const listaAtualizada = registrarSessao(jogosIniciais[0],3)
+console.log("Lista original:", jogosIniciais, "Lista atualizada:", listaAtualizada)
+
+//EXERCICIO 6:
+console.log("EXERCÍCIO 6 (Operador Rest ...):");
+function calcularMediaNotas(...notas) {
+  const notasSomadas = notas.reduce((acumulador,atual) => acumulador + atual,0)
+  return (notasSomadas / notas.length).toFixed(1)
+}
+  
+console.log(calcularMediaNotas(9.5, 8.0, 7.5, 10))
 /* ==========================================================================
    PARTE B • DOM, EVENTOS, FORMULÁRIOS & LOCALSTORAGE (INTERFACE GAMEVAULT)
    ==========================================================================
