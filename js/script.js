@@ -205,13 +205,22 @@ const jogosSalvos = JSON.parse(localStorage.getItem('gamevault_jogos')) || [...j
 function renderizarBiblioteca(lista) {
   const listaJogos = document.querySelector('#lista-jogos');
   lista.forEach((jogos) => {
-    const itens = document.createElement('li')
-    itens.classList.add('jogo-item')
-    itens.textContent = `Titulo: ${jogos.titulo}, gênero: ${jogos.genero}, horas jogadas: ${jogos.horas}`;
-    listaJogos.appendChild(itens)
+    listaJogos.innerHTML += `<li class="jogo-item"> <span>${jogos.titulo}</span> <span>${jogos.genero}</span> <span>${jogos.horas}</span> <span class="nota ${avaliarNotas(jogos.nota)}"> ${jogos.nota}</span></li>`
     
 
   })
   
+}
+
+function avaliarNotas(nota) {
+  if (nota >= 8.5) {
+    return "alta";
+  }
+  else if (nota < 6) {
+    return "baixa";
+  }
+  else {
+    return "nota";
+  }
 }
 renderizarBiblioteca(jogosSalvos);
