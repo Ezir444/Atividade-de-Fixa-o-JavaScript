@@ -204,13 +204,24 @@ const jogosSalvos = JSON.parse(localStorage.getItem('gamevault_jogos')) || [...j
 
 function renderizarBiblioteca(lista) {
   const listaJogos = document.querySelector('#lista-jogos');
-  lista.forEach((jogos) => {
+  const totalJogos = document.querySelector('#total-jogos');
+  const totalHoras = document.querySelector('#total-horas');
+  const mediaNotas = document.querySelector('#media-notas');
+
+  lista.forEach((jogos,indice) => {
     listaJogos.innerHTML += `<li class="jogo-item"> <span>${jogos.titulo}</span> <span>${jogos.genero}</span> <span>${jogos.horas}</span> <span class="nota ${avaliarNotas(jogos.nota)}"> ${jogos.nota}</span></li>`
     
-
   })
+
+  const somaDeHorasJogadas = lista.reduce((acumulador,atual) => acumulador + atual.horas,0);
+  totalHoras.textContent = somaDeHorasJogadas;
+  totalJogos.textContent = jogosSalvos.length;
+  const notas = lista.reduce((acumulador,atual) => acumulador + atual.nota,0);
+  mediaNotas.textContent = (notas/jogosSalvos.length).toFixed(1)
+
   
 }
+  
 
 function avaliarNotas(nota) {
   if (nota >= 8.5) {
@@ -224,3 +235,29 @@ function avaliarNotas(nota) {
   }
 }
 renderizarBiblioteca(jogosSalvos);
+
+//EXERCÍCIO 9
+console.log("EXERCÍCIO 9 (Formulário, Validação, preventDefault & Persistência):");
+formJogo = document.querySelector('#form-jogo');
+
+formJogo.addEventListener('submit',(event) => {
+  event.preventDefault();
+  const inputTitulo = document.querySelector('#input-titulo');
+  const inputGenero = document.querySelector('#input-genero');
+  const inputHoras = document.querySelector('#input-horas');
+  const inputNotas = document.querySelector('#input-nota');
+  const mensagemForm = document.querySelector('#mensagem-form')
+
+  const tituloValido = inputTitulo.value.trim() !== "";
+  const generoValido = inputGenero.value.trim() !== "";
+  const horasValidas = inputHoras.value.trim() !== "" && inputHoras.value.trim() >= 0;
+  const notasValidas = inputNotas.value >= 0 && inputNotas.value <= 10;
+  
+  if (tituloValido && generoValido && horasValidas && notasValidas) {
+    window.alert('sucess')
+  }
+  else {
+    mensagemForm.classList.toggle('erro');
+    mensagemForm.textContent = "Preenchimento dos campos esta incorreto"
+  }
+})
